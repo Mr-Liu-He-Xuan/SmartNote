@@ -1,0 +1,121 @@
+/* 全局基础样式 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  color: var(--text-primary);
+  background-color: var(--background-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 容器布局 */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card-background);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-s) var(--space-l);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  font-size: var(--font-size-m);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn--primary:hover {
+  background-color: var(--primary-color-hover);
+}
+
+.btn--primary:active {
+  background-color: var(--primary-color-active);
+}
+
+.btn--secondary {
+  background-color: var(--card-background);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn--secondary:hover {
+  background-color: #f5f7fa;
+  border-color: var(--border-color-dark);
+}
+
+/* 标签/徽章样式 */
+.badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-xxl);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.badge--pdf {
+  background-color: var(--error-color);
+  color: white;
+}
+
+.badge--docx {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.badge--pptx {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.badge--image {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* 响应式断点 */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-s);
+  }
+
+  .btn {
+    width: 100%;
+    min-width: auto;
+    margin-bottom: var(--space-s);
+  }
+
+  .btn:last-child {
+    margin-bottom: 0;
+  }
+}

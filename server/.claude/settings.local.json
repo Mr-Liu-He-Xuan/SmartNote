@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys; print\\('Python version:', sys.version\\)\")",
+      "Bash(pip list:*)",
+      "Bash(uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload)",
+      "Bash(npm run:*)",
+      "Bash(curl:*)",
+      "Bash(python -c \"import docx; print\\('python-docx imported successfully'\\)\")",
+      "Bash(python -c \"import tempfile; import os; temp_dir = tempfile.gettempdir\\(\\); print\\(f'Temp dir: {temp_dir}'\\); print\\(f'Writable: {os.access\\(temp_dir, os.W_OK\\)}'\\)\")",
+      "Bash(python -c ':*)",
+      "Bash(python -m json.tool)",
+      "Bash(taskkill:*)",
+      "Bash(tasklist)",
+      "Bash(findstr python:*)",
+      "Bash(uvicorn app.main:app --host 0.0.0.0 --port 8002)",
+      "Bash(python -c \"from app.routers import export; print\\('Export router imported successfully'\\)\")"
+    ]
+  }
+}

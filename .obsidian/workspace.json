@@ -1,0 +1,236 @@
+{
+  "main": {
+    "id": "1e0c003f26e39233",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d06df63e35d023d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "943b2b3750746360",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "文件功能说明.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "文件功能说明"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5f1151b26094512e",
+    "type": "split",
+    "children": [
+      {
+        "id": "b8d721f27e30a15e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6510dbef7b2ad692",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "d28e3721ff35dd7c",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "421db80f2a72f1e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "7aba9329a464c4bb",
+    "type": "split",
+    "children": [
+      {
+        "id": "35fb43ecdf9a3e7c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2a33edd6143016c0",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "CLAUDE.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "CLAUDE 的反向链接列表"
+            }
+          },
+          {
+            "id": "3ca7488c80c1b295",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "CLAUDE.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "CLAUDE 的出链列表"
+            }
+          },
+          {
+            "id": "e14fe681b67d9feb",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "ef731ca38f7c22ac",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "13a645bfdab4a96b",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "CLAUDE.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "CLAUDE 的大纲"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "943b2b3750746360",
+  "lastOpenFiles": [
+    "文件功能说明.md",
+    "generated_note_pdf.md",
+    "server/serve_pdf.py",
+    "open_pdf_with_edge.bat",
+    "temp/test_copy.pdf",
+    "temp",
+    "generated_note.md",
+    "generated_note_docx.md",
+    "test_files/test.pdf",
+    "~$text_ppt.pptx",
+    "test_files/~$test.pptx",
+    "test_files/~$test.docx",
+    "openai batch 兼容接口.md",
+    "openai兼容接口.md",
+    "大模型api文档.md",
+    "server/app/temp/图像文字识别学习笔记_6c9fc192.md",
+    "server/app/temp/机器学习基础概念_f37d26a7.md",
+    "server/app/temp/机器学习基础概念_d1636da6.md",
+    "server/app/temp/测试学习笔记_7ae52390.md",
+    "server/app/temp/Test Note_3abeeae2.md",
+    "导出API接口.md",
+    "client/node_modules/vue-router/LICENSE",
+    "client/node_modules/vue-router/vue-router-auto.d.ts",
+    "client/node_modules/exit/README.md",
+    "client/node_modules/grunt-text-replace/README.md",
+    "client/node_modules/grunt-transcoding/README.md",
+    "client/node_modules/zlib-browserify/readme.md",
+    "client/node_modules/ueditor-plus-main/dist-min/dialogs/scrawl/images/undo.png",
+    "client/node_modules/ueditor-plus-main/dist-min/dialogs/scrawl/images/undoH.png",
+    "client/node_modules/ueditor-plus-main/dist-min/dialogs/scrawl/images/size.png",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/zip.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/xlsx.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/xls.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/unknown.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/txt.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/torrent.svg",
+    "client/node_modules/ueditor-plus-main/dist-min/themes/default/exts/svg.svg",
+    "client/node_modules/ueditor-plus-main/README.md",
+    "client/node_modules/grunt-legacy-log/node_modules/lodash/README.md",
+    "client/node_modules/findup-sync/node_modules/lodash/README.md",
+    "client/node_modules/findup-sync/node_modules/glob/README.md",
+    "client/node_modules/grunt-legacy-util/node_modules/lodash/README.md",
+    "client/node_modules/findup-sync/node_modules/minimatch/README.md",
+    "client/node_modules/async/README.md",
+    "client/node_modules/eventemitter2/README.md",
+    "client/node_modules/findup-sync/README.md"
+  ]
+}

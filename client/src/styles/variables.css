@@ -1,0 +1,75 @@
+:root {
+  /* 色彩系统 */
+  --primary-color: #409eff;
+  --primary-color-hover: #66b1ff;
+  --primary-color-active: #3a8ee6;
+
+  --success-color: #67c23a;
+  --success-color-hover: #85ce61;
+  --success-color-active: #5daf34;
+
+  --warning-color: #e6a23c;
+  --warning-color-hover: #ebb563;
+  --warning-color-active: #d19336;
+
+  --error-color: #f56c6c;
+  --error-color-hover: #f78989;
+  --error-color-active: #dd6161;
+
+  --info-color: #909399;
+  --info-color-hover: #a6a9ad;
+  --info-color-active: #82848a;
+
+  /* 背景色 */
+  --background-color: #f9f9f9;
+  --card-background: #ffffff;
+  --card-background-light: #f8f9fa;
+  --overlay-background: rgba(0, 0, 0, 0.7);
+
+  /* 文字颜色 */
+  --text-primary: #303133;
+  --text-secondary: #606266;
+  --text-placeholder: #c0c4cc;
+  --text-disabled: #c0c4cc;
+
+  /* 边框颜色 */
+  --border-color: #dcdfe6;
+  --border-color-light: #e4e7ed;
+  --border-color-dark: #b4b8be;
+
+  /* 阴影 */
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.15);
+
+  /* 间距系统 (8px基准) */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-xxl: 40px;
+  --space-xxxl: 48px;
+
+  /* 圆角 */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 24px;
+
+  /* 字体 */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-s: 13px;
+  --font-size-m: 14px;
+  --font-size-l: 16px;
+  --font-size-xl: 18px;
+  --font-size-xxl: 20px;
+
+  /* 行高 */
+  --line-height-xs: 1.4;
+  --line-height-s: 1.5;
+  --line-height-m: 1.6;
+  --line-height-l: 1.7;
+}
