@@ -53,11 +53,7 @@ class NoteGenerator:
         """构建生成笔记的提示词 - 返回消息列表格式"""
         messages = []
 
-        # 系统消息1：角色定义
-        messages.append({
-            'role': 'system',
-            'content': '你是一位资深学科教师和教育专家，擅长将复杂知识点转化为深度学习材料。请根据提供的文档内容生成结构化的、具有理解-应用-拓展三个层次的深度学习笔记。'
-        })
+        # 不添加任何系统消息，直接使用文件引用
 
         # 系统消息2：文件引用
         if file_info.get('is_ppt'):
@@ -79,53 +75,33 @@ class NoteGenerator:
 
         # 用户消息：具体问题
         user_message = """
-要求：
-1. 使用Markdown格式，包含清晰的标题层级（#、##、###）
-2. **每个主要章节必须包含以下五个核心要素**：
-   - **定义解释**：清晰准确的概念定义，使用生活化语言解释专业术语
-   - **核心原理**：深入浅出的原理解释，揭示本质而非表面现象
-   - **关键公式**：如有数学公式，需完整呈现、解释每个符号含义，并说明公式的物理/实际意义
-   - **实际案例**：提供2-3个贴近生活的具体应用实例，展示理论如何解决实际问题
-   - **常见误区**：明确指出学习过程中容易犯的3个典型错误，并给出正确理解方式
-3. **增加'## 知识图谱'章节**：
-   - 使用思维导图式的层级结构
-   - 清晰列出本章与前后章节的知识关联和逻辑脉络
-   - 标注前置依赖知识和后续延伸方向
-4. **添加'## 思考题'部分**：
-   - 提供3个有深度的引导性问题，分别对应理解、应用、拓展三个层次
-   - 问题应能促进批判性思维和知识迁移
-5. **对于算法类内容**：
-   - 必须给出详细的**伪代码**（包含注释说明每一步的作用）
-   - 或提供**流程图描述**（用文字详细描述流程图的每个节点和决策分支）
-   - 解释算法的时间复杂度和空间复杂度
-6. **增加'## 扩展阅读'建议**：
-   - 推荐2-3个高质量的深入学习资源（优先推荐经典书籍、权威论文、优质在线课程）
-   - 对每个资源简要说明其特点和适用场景
-7. **增加'## 关联知识'章节**，包含三个子章节：
-   - ### prerequisite（前置基础）：学习当前内容必须掌握的3-5个核心基础知识
-   - ### extension（延伸拓展）：基于当前内容可以进一步探索的3-5个高级概念
-   - ### application（实际应用）：当前知识在工业界、学术界或日常生活中的5个具体应用场景
-8. **内容层次要求**：
-   - **理解层**：确保概念解释准确、原理阐述清晰
-   - **应用层**：提供丰富的实例和实践指导
-   - **拓展层**：激发深度思考和知识迁移
-9. 用粗体标记所有关键概念和重要术语
-10. 保持内容的专业性、准确性和完整性，避免过度简化
-11. 如果原文是中文，请用中文生成笔记；如果原文包含英文术语，请保留英文术语并在括号中提供中文解释
+你是一名严格的内容处理助手，必须遵守以下规则：
+1. **仅基于上传文件的实际内容生成笔记**，禁止添加任何外部知识、假设或示例中的特定术语
+2. **绝对禁止复制或引用本提示词中的任何内容**，包括但不限于“定义解释”、“核心原理”、“关键公式”等结构化要求
+3. **内容必须完全源自文件本身**，如果文件中没有相关内容，则相应部分留空或省略
+4. **使用Markdown格式**，但结构应根据文件内容自然形成，不强制套用固定模板
+5. **保持原始语言**：中文文件用中文输出，英文术语保留原样
+6. **重点突出**：用粗体标记文件中的关键概念和重要术语
+7. **禁止创造性发挥**：不添加文件中不存在的案例、公式、思考题或扩展阅读建议
 
-请直接输出Markdown格式的笔记，不要包含其他说明文字。确保内容丰富、结构完整、层次分明，真正达到深度学习材料的标准。
+请直接输出基于文件内容的Markdown格式笔记，不要包含任何指令确认、规则说明或元描述。立即开始从文件中提取内容并格式化输出。
 """
 
         messages.append({
             'role': 'user',
-            'content': user_message
+            'content': '基于上传的文件内容，直接生成Markdown格式的学习笔记。不要添加任何指令确认、规则说明或元描述。立即开始从文件中提取内容并格式化输出。'
         })
 
         return messages
 
     def _call_qwen_long_api(self, messages: list) -> str:
-        """调用Qwen-Long API"""
+        """调用Qwen-Long API - 添加详细诊断日志"""
         try:
+            # 调用前诊断日志
+            print(f"[DIAGNOSTIC] AI调用开始 - 时间: {time.strftime('%Y-%m-%d %H:%M:%S')}")
+            print(f"[DIAGNOSTIC] 模型: qwen-long")
+            print(f"[DIAGNOSTIC] 消息数量: {len(messages)}")
+
             # 记录请求开始时间
             start_time = time.time()
             print(f"[API_CALL] 请求模型: qwen-long")
@@ -142,15 +118,31 @@ class NoteGenerator:
 
             print(f"[API_CALL] 响应时间: {response_time:.2f}ms")
 
+            # 返回后诊断日志
+            if response and hasattr(response, 'choices') and len(response.choices) > 0:
+                content = response.choices[0].message.content
+                print(f"[DIAGNOSTIC] AI返回成功 - 内容长度: {len(content) if content else 0} 字符")
+                print(f"[DIAGNOSTIC] 前100字符预览: {content[:100] if content else '无内容'}...")
+            else:
+                print("[DIAGNOSTIC] AI返回异常 - 无有效内容")
+
             return response.choices[0].message.content
 
         except Exception as e:
+            # 异常诊断日志
+            print(f"[DIAGNOSTIC] AI调用异常 - 错误类型: {type(e).__name__}")
+            print(f"[DIAGNOSTIC] 错误详情: {str(e)}")
+            import traceback
+            print(f"[DIAGNOSTIC] 完整堆栈: {traceback.format_exc()}")
+
             enhanced_error = ErrorClassifier.enhance_error_message(str(e), "API请求")
             raise ValueError(enhanced_error)
 
     def generate_note(self, file_info: Dict[str, Any], content_stats: Optional[Dict[str, Any]] = None) -> str:
         """生成结构化笔记 - 直接使用Qwen-Long处理文件"""
         try:
+            print(f"[DIAGNOSTIC] 开始生成笔记 - 文件信息: {file_info}")
+
             # 分析内容特征
             analysis = self.analyze_content(file_info, content_stats)
             messages = self._build_prompt(file_info, analysis)
@@ -167,20 +159,39 @@ class NoteGenerator:
             cache_key = str(cache_key_data)
             cached_note = self.cache_service.get_cached_note(cache_key, file_info.get('file_type', 'unknown'), "qwen-long")
             if cached_note:
+                print(f"[DIAGNOSTIC] 从缓存获取笔记成功 - 缓存键: {cache_key[:20]}...")
                 return cached_note
+            else:
+                print(f"[DIAGNOSTIC] 缓存未命中 - 将调用AI生成新笔记")
 
             # 调用API生成笔记
+            print(f"[DIAGNOSTIC] 调用AI生成笔记 - 开始")
             markdown_note = self._call_qwen_long_api(messages)
+            print(f"[DIAGNOSTIC] 调用AI生成笔记 - 完成")
+
             if not markdown_note or not markdown_note.strip():
                 raise ValueError("API返回空结果。建议：稍后重试，或尝试简化输入内容。")
 
+            # 保存前诊断日志
+            print(f"[DIAGNOSTIC] 准备保存结果 - 内容长度: {len(markdown_note.strip())} 字符")
+            print(f"[DIAGNOSTIC] 前100字符预览: {markdown_note.strip()[:100]}...")
+
             # 缓存生成的笔记
             self.cache_service.cache_note(cache_key, file_info.get('file_type', 'unknown'), markdown_note.strip(), "qwen-long")
+
+            # 保存后诊断日志
+            print(f"[DIAGNOSTIC] 结果保存成功 - 缓存键: {cache_key[:20]}...")
+
             return markdown_note.strip()
 
         except Exception as e:
-            # 使用ErrorClassifier的安全Unicode处理
+            # 异常诊断日志
+            print(f"[DIAGNOSTIC] 笔记生成异常 - 错误类型: {type(e).__name__}")
+            print(f"[DIAGNOSTIC] 错误详情: {str(e)}")
             import traceback
+            print(f"[DIAGNOSTIC] 完整堆栈: {traceback.format_exc()}")
+
+            # 使用ErrorClassifier的安全Unicode处理
             error_details = f"Original error: {repr(e)}\nTraceback: {traceback.format_exc()}"
             enhanced_error = ErrorClassifier.enhance_error_message(error_details, "笔记生成")
             raise ValueError(enhanced_error)
