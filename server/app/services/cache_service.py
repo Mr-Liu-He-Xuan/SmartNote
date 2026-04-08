@@ -15,8 +15,8 @@ class CacheService:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-        # 缓存过期时间（24小时）
-        self.cache_ttl = 24 * 60 * 60  # seconds
+        # 缓存过期时间（1分钟，用于开发调试）
+        self.cache_ttl = 60  # seconds
 
     def _generate_cache_key(self, text: str, file_type: str, model: str = "qwen-max") -> str:
         """生成缓存键"""
