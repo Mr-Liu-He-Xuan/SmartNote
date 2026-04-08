@@ -53,9 +53,7 @@ class NoteGenerator:
         """构建生成笔记的提示词 - 返回消息列表格式"""
         messages = []
 
-        # 不添加任何系统消息，直接使用文件引用
-
-        # 系统消息2：文件引用
+        # 系统消息：文件引用和处理指令
         if file_info.get('is_ppt'):
             # PPT文件（已转为图片）
             file_ids = file_info.get('file_ids', [])
@@ -75,7 +73,10 @@ class NoteGenerator:
 
         # 用户消息：具体问题
         user_message = """
-请严格按照以下要求处理上传的文件：
+filename = file_info.get('filename', '未命名文件')
+请处理上传的文件内容：
+
+请严格按照以下要求处理：
 
 1. **内容来源**：仅提取和重组文件中的实际内容，不添加任何外部知识、解释或示例
 2. **格式要求**：使用Markdown格式，标题层级（#、##、###）应反映文件原有的结构层次
