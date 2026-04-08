@@ -53,7 +53,13 @@ class NoteGenerator:
         """构建生成笔记的提示词 - 返回消息列表格式"""
         messages = []
 
-        # 系统消息：文件引用和处理指令
+        # 系统消息1：角色定义
+        messages.append({
+            'role': 'system',
+            'content': 'You are a helpful assistant that extracts and organizes content from uploaded files.'
+        })
+
+        # 系统消息2：文件引用
         if file_info.get('is_ppt'):
             # PPT文件（已转为图片）
             file_ids = file_info.get('file_ids', [])
